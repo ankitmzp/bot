@@ -6,6 +6,7 @@ function ChatInput() {
   const [text, setText] = useState("");
 
   const {
+    messages,
     addMessage,
     loading,
     setLoading,
@@ -29,7 +30,7 @@ function ChatInput() {
     try {
       setLoading(true);
 
-      const response = await sendMessage(currentMessage);
+      const response = await sendMessage(currentMessage, messages);
 
       addMessage({
         id: Date.now() + 1,
