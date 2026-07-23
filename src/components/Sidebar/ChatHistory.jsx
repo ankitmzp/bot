@@ -1,11 +1,16 @@
 import { useChat } from "../../context/ChatContext";
 import HistoryItem from "./HistoryItem";
 
-function ChatHistory() {
+function ChatHistory({ query = "" }) {
   const { conversations, activeConversationId, switchConversation, deleteConversation } =
     useChat();
 
-  const sorted = [...conversations].sort(
+  const normalizedQuery = query.trim().toLowerCase();
+  const filtered = normalizedQuery
+    ? conversations.filter((conv) => conv.title.toLowerCase().includes(normalizedQuery))
+    : conversations;
+
+  const sorted = [...filtered].sort(
     (a, b) => new Date(b.updatedAt) - new Date(a.updatedAt)
   );
 
@@ -20,6 +25,10 @@ function ChatHistory() {
           onDelete={() => deleteConversation(conv.id)}
         />
       ))}
+
+      {sorted.length === 0 && (
+        <p className="chat-history-empty">No matching chats</p>
+      )}
     </div>
   );
 }

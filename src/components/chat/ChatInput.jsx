@@ -1,17 +1,10 @@
-import { useState } from "react";
-import { FaMicrophone } from "react-icons/fa";
+import { FaArrowUp, FaMicrophone } from "react-icons/fa";
 import { useChat } from "../../context/ChatContext";
 import { sendMessage } from "../../api/chatApi";
 import { useSpeechRecognition } from "../../hooks/useSpeechRecognition";
 
-function ChatInput() {
-  const [text, setText] = useState("");
-
-  const {
-    addMessage,
-    loading,
-    setLoading,
-  } = useChat();
+function ChatInput({ text, setText }) {
+  const { addMessage, loading, setLoading } = useChat();
 
   const {
     isSupported: isMicSupported,
@@ -21,7 +14,7 @@ function ChatInput() {
   } = useSpeechRecognition(setText);
 
   const handleSend = async () => {
-    if (!text.trim()) return;
+    if (!text.trim() || loading) return;
 
     const userMessage = {
       id: Date.now(),
@@ -60,6 +53,13 @@ function ChatInput() {
     }
   };
 
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      handleSend();
+    }
+  };
+
   const toggleListening = () => {
     if (isListening) {
       stopListening();
@@ -71,36 +71,42 @@ function ChatInput() {
 
   return (
     <div className="chat-input-container">
-      <button
-        type="button"
-        className={`mic-btn ${isListening ? "listening" : ""}`}
-        onClick={toggleListening}
-        disabled={!isMicSupported}
-        title={
-          isMicSupported
-            ? isListening
-              ? "Stop listening"
-              : "Speak your message"
-            : "Voice input not supported in this browser"
-        }
-        aria-label="Toggle voice input"
-      >
-        <FaMicrophone />
-      </button>
+      <div className="chat-input-pill">
+        <button
+          type="button"
+          className={`icon-btn mic-btn ${isListening ? "listening" : ""}`}
+          onClick={toggleListening}
+          disabled={!isMicSupported}
+          title={
+            isMicSupported
+              ? isListening
+                ? "Stop listening"
+                : "Speak your message"
+              : "Voice input not supported in this browser"
+          }
+          aria-label="Toggle voice input"
+        >
+          <FaMicrophone />
+        </button>
 
-      <input
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        placeholder="Type your message..."
-      />
+        <input
+          className="chat-input-field"
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          onKeyDown={handleKeyDown}
+          placeholder="Message AI Assistant..."
+        />
 
-      <button
-        className="send-btn"
-        onClick={handleSend}
-        disabled={loading}
-      >
-        {loading ? "Sending..." : "Send"}
-      </button>
+        <button
+          type="button"
+          className="icon-btn send-btn"
+          onClick={handleSend}
+          disabled={loading || !text.trim()}
+          aria-label={loading ? "Sending message" : "Send message"}
+        >
+          <FaArrowUp />
+        </button>
+      </div>
     </div>
   );
 }

@@ -8,6 +8,30 @@
   border-bottom: 1px solid var(--border);
 }
 
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sidebar-toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.sidebar-toggle-btn:hover {
+  background-color: var(--border);
+}
+
 .navbar-logo {
   display: flex;
   align-items: center;

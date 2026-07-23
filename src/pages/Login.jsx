@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { FaArrowRight, FaEye, FaEyeSlash } from "react-icons/fa";
 import { useAuth } from "../context/AuthContext";
 import "../styles/login.css";
@@ -102,6 +102,10 @@ function Login() {
             Sign In
             <FaArrowRight />
           </button>
+
+          <p className="auth-footer">
+            Don't have an account? <Link to="/signup">Sign up</Link>
+          </p>
 
         </form>
       </div>

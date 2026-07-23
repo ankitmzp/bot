@@ -16,6 +16,16 @@ export function AuthProvider({ children }) {
     return result;
   };
 
+  const signup = (username, password, name) => {
+    const result = AuthService.signup(username, password, name);
+
+    if (result.success) {
+      setUser(result.user);
+    }
+
+    return result;
+  };
+
   const logout = () => {
     AuthService.logout();
     setUser(null);
@@ -26,6 +36,7 @@ export function AuthProvider({ children }) {
       value={{
         user,
         login,
+        signup,
         logout,
         isAuthenticated: !!user,
       }}

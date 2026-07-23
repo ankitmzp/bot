@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { useChat } from "../../context/ChatContext";
 import { useAutoScroll } from "../../hooks/useAutoScroll";
 import ChatMessage from "./ChatMessage";
@@ -20,4 +21,4 @@ function MessageList() {
   );
 }
 
-export default MessageList;
+export default memo(MessageList);
