@@ -1,29 +1,24 @@
-import { GEMINI_API_BASE, GEMINI_API_KEY, GEMINI_MODEL } from "../utils/constants";
+const API_URL = "http://localhost:5165/api/chat";
 
-export async function sendMessage(message, history = []) {
-  const url = `${GEMINI_API_BASE}/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
-
-  const contents = [
-    ...history.map((m) => ({
-      role: m.role === "assistant" ? "model" : "user",
-      parts: [{ text: m.text }],
-    })),
-    { role: "user", parts: [{ text: message }] },
-  ];
-
-  const response = await fetch(url, {
+export async function sendMessage(message) {
+  const response = await fetch(API_URL, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ contents }),
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      message,
+    }),
   });
-
+console.log("ankit");
   if (!response.ok) {
-    const errorText = await response.text();
-    throw new Error(`Gemini API error ${response.status}: ${errorText}`);
+    const error = await response.text();
+    throw new Error(error);
   }
 
   const data = await response.json();
-  const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
 
-  return { reply };
+  return {
+    reply: data.response,
+  };
 }

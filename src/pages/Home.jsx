@@ -1,13 +1,14 @@
-import { ChatProvider } from "../context/ChatContext";
+import MainLayout from "../Layouts/MainLayout";
 import ChatContainer from "../components/chat/ChatContainer";
+import { ChatProvider } from "../context/ChatContext";
 
 function Home() {
   return (
-    <div className="home-page">
-      <ChatProvider>
+    <ChatProvider>
+      <MainLayout>
         <ChatContainer />
-      </ChatProvider>
-    </div>
+      </MainLayout>
+    </ChatProvider>
   );
 }
 

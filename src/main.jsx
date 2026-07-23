@@ -14,3 +14,5 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     <App />
   </BrowserRouter>
 );
+
+//createRoot() is the React 18 API for creating the root of the component tree. It enables the newer rendering engine and improved performance.

@@ -30,7 +30,7 @@ function ChatInput() {
     try {
       setLoading(true);
 
-      const response = await sendMessage(currentMessage, messages);
+      const response = await sendMessage(currentMessage);
 
       addMessage({
         id: Date.now() + 1,
