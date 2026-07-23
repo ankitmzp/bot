@@ -12,6 +12,7 @@
   --code-bg: #1e1e1e;
   --code-text: #e6e6e6;
   --input-bg: #ffffff;
+  --danger: #dc2626;
 }
 
 :root[data-theme="dark"] {
@@ -28,4 +29,5 @@
   --code-bg: #0d0d0e;
   --code-text: #e6e6e6;
   --input-bg: #202123;
+  --danger: #f87171;
 }

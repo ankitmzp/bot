@@ -19,7 +19,7 @@ function CopyButton({ text }) {
 
   return (
     <button
-      className="copy-btn"
+      className="copy-button"
       onClick={handleCopy}
       title="Copy message"
     >

@@ -1,5 +1,6 @@
-import LogoutButton from "./LogoutButton";
 import { FaRobot } from "react-icons/fa";
+import UserProfile from "./UserProfile";
+import "../../styles/navbar.css";
 
 function Navbar() {
   return (
@@ -10,7 +11,7 @@ function Navbar() {
       </div>
 
       <div className="navbar-actions">
-        <LogoutButton />
+        <UserProfile />
       </div>
     </header>
   );

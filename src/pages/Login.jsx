@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { FaArrowRight, FaEye, FaEyeSlash } from "react-icons/fa";
 import { useAuth } from "../context/AuthContext";
 import "../styles/login.css";
 
@@ -36,51 +37,47 @@ function Login() {
       <div className="login-card">
 
         <div className="login-header">
-          <div className="logo">🤖</div>
-
-          <h1>AI Assistant</h1>
-
-          <p>Welcome back! Sign in to continue.</p>
+          <h1>Welcome back</h1>
+          <p>Sign in to your account</p>
         </div>
 
         <form onSubmit={handleSubmit}>
 
           <div className="input-group">
-
-            <label>Username</label>
-
-            <input
-              type="text"
-              placeholder="Enter username"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-            />
-
+            <div className="input-group-text">
+              <label htmlFor="username">Username</label>
+              <input
+                id="username"
+                type="text"
+                autoComplete="username"
+                placeholder="username"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+              />
+            </div>
           </div>
 
-          <div className="input-group">
-
-            <label>Password</label>
-
-            <div className="password-box">
-
+          <div className={`input-group ${error ? "has-error" : ""}`}>
+            <div className="input-group-text">
+              <label htmlFor="password">Password</label>
               <input
+                id="password"
                 type={showPassword ? "text" : "password"}
-                placeholder="Enter password"
+                autoComplete="current-password"
+                placeholder="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
-
-              <button
-                type="button"
-                className="show-password"
-                onClick={() => setShowPassword(!showPassword)}
-              >
-                {showPassword ? "Hide" : "Show"}
-              </button>
-
             </div>
 
+            <button
+              type="button"
+              className="show-password"
+              onClick={() => setShowPassword(!showPassword)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+            >
+              {showPassword ? <FaEyeSlash /> : <FaEye />}
+            </button>
           </div>
 
           <div className="remember">
@@ -103,17 +100,8 @@ function Login() {
 
           <button className="login-btn" type="submit">
             Sign In
+            <FaArrowRight />
           </button>
-
-          <div className="demo">
-
-            <p>Demo Credentials</p>
-
-            <span>Username : admin</span>
-
-            <span>Password : password123</span>
-
-          </div>
 
         </form>
       </div>

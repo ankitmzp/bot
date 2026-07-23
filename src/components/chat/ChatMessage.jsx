@@ -4,6 +4,7 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import MessageTime from "./MessageTime";
 import CopyButton from "./CopyButton";
+import SpeechButton from "../Speech/SpeechButton";
 
 function CodeBlock({ className, children }) {
   const code = String(children).replace(/\n$/, "");
@@ -37,7 +38,10 @@ function ChatMessage({ message }) {
           {message.text}
         </ReactMarkdown>
       </div>
-      <MessageTime timestamp={message.timestamp} />
+      <div className="message-footer">
+        <MessageTime timestamp={message.timestamp} />
+        {message.role === "assistant" && <SpeechButton text={message.text} />}
+      </div>
     </div>
   );
 }
